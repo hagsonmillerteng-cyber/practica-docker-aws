@@ -1,0 +1,16 @@
+# Credenciales y llaves privadas
+.env
+*.pem
+*.key
+
+# Volúmenes y datos persistentes
+datos_mysql/
+datos_mysql_aws/
+mysql_data/
+
+# Respaldos, copias y archivos temporales
+*.sql
+*.bak
+*.log
+.DS_Store
+Thumbs.db

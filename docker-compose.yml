@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    image: mi-sitio-web:v1
+    container_name: apache_php_aws
+    ports:
+      - "${WEB_PORT_HTTP:-80}:80"
+      - "${WEB_PORT_ALT:-8080}:80"
+    env_file:
+      - .env
+    depends_on:
+      - db
+    restart: always
+
+  db:
+    image: mariadb:10.11
+    container_name: mysql_db_aws
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - datos_mysql_aws:/var/lib/mysql
+    restart: always
+
+volumes:
+  datos_mysql_aws:
